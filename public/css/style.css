@@ -100,6 +100,22 @@ h2 {
 .text span { overflow: hidden; font-size: 0.8rem; opacity: 0.75; text-overflow: ellipsis; white-space: nowrap; }
 .arrow { flex: none; font-weight: 700; }
 
+.copiar {
+  display: block;
+  margin: 0.35rem auto 0;
+  padding: 0.35rem 0.85rem;
+  border: 0;
+  border-radius: 9999px;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.copiar:hover { background: var(--chip); }
+.copiar:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
 footer {
   color: var(--muted);
   font-size: 0.8rem;
