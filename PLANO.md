@@ -53,7 +53,7 @@ Como achar a lista:
 
 Os botões são para uso meu, então painéis de administração (CasaOS etc.) também entram. Como a página é pública, esses serviços ficam atrás do **Cloudflare Access** (Zero Trust → Access → Applications, regra "só meu e-mail"): quem não for eu cai numa tela de login da Cloudflare antes de chegar no serviço.
 
-Ícones: SVG inline, copiados de um conjunto só para ficarem com o mesmo traço (ex.: Lucide, licença ISC, ou Simple Icons para marcas como GitHub e LinkedIn). Nada de emoji como ícone.
+Ícones: contatos em SVG inline (traço no estilo Lucide). Serviços com a logo de cada app, em `public/img/apps/`, baixadas do repositório [dashboard-icons](https://github.com/homarr-labs/dashboard-icons). As logos são marcas dos próprios projetos.
 
 ## Tela de login da Cloudflare (Access)
 
