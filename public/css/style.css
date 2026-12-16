@@ -108,3 +108,20 @@ footer {
 @media (min-width: 30rem) {
   .card { padding: 2.5rem 2rem 2rem; }
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141714;
+    --card: #1c201c;
+    --ink: #e8ebe5;
+    --muted: #9aa198;
+    --line: #2b302a;
+    --chip: #252a24;
+    --accent: #8fb377;
+    --accent-ink: #141714;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link, .icon { transition: none; }
+}
