@@ -1,6 +1,7 @@
-# Site pessoal: só arquivos estáticos da pasta public/.
-# Publicar na conta pessoal da Cloudflare (a que tem o camutze.com).
+# Site pessoal: arquivos estáticos de public/ e um Worker pequeno só para /api/status.
+# Publicado pela Cloudflare a cada git push na main (Workers Builds).
 name = "camutze"
+main = "worker/index.js"
 compatibility_date = "2026-12-15"
 
 routes = [
@@ -10,3 +11,5 @@ routes = [
 
 [assets]
 directory = "public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
