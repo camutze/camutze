@@ -14,3 +14,29 @@ for (const botao of document.querySelectorAll('.copiar')) {
     setTimeout(() => { botao.textContent = rotulo; }, 2000);
   });
 }
+
+// Tag "online"/"offline" nos botões do servidor. Quem testa é o Worker em /api/status
+// (worker/index.js), na hora. Se falhar, os botões ficam sem tag.
+async function mostrarStatus() {
+  try {
+    const resposta = await fetch('/api/status');
+    if (!resposta.ok) return;
+    const { atualizado, servicos } = await resposta.json();
+
+    for (const link of document.querySelectorAll('.servicos .link')) {
+      const url = new URL(link.href).origin;
+      if (!(url in servicos)) continue;
+
+      const tag = document.createElement('span');
+      const online = servicos[url];
+      tag.className = online ? 'tag online' : 'tag offline';
+      tag.textContent = online ? 'online' : 'offline';
+      tag.title = `Verificado em ${atualizado}`;
+      link.querySelector('.text b').append(tag);
+    }
+  } catch {
+    // Sem status: a página funciona igual.
+  }
+}
+
+mostrarStatus();
