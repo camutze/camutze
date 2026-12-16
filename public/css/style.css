@@ -159,6 +159,7 @@ h2 {
 .sobre-link { display: inline-block; margin-top: 0.6rem; }
 
 .sobre .lead + .lead { margin-top: 0.6rem; }
+.oficial { margin: 0.15rem 0 0.75rem; color: var(--muted); font-size: 0.85rem; }
 
 .nick {
   display: flex;
