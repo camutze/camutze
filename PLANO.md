@@ -13,7 +13,7 @@ Uma página só, no estilo da página "desenvolvedor" da La Bolaria (`la-bolaria
 
 Ordem dos blocos:
 
-1. Foto (opcional) e nome: **Carlos Mutzenberg**.
+1. Foto (opcional) e nome: **Carlos Mützenberg**.
 2. Uma ou duas frases em primeira pessoa. Exemplo: "Estudo Ciência da Computação na UFPR e trabalho com suporte de TI. Aqui ficam os serviços que rodam no meu servidor de casa."
 3. **Meus serviços** — um botão por subdomínio (ver tabela abaixo).
 4. **Contato** — GitHub, LinkedIn, e-mail (com o botão "Copiar e-mail" que já existe na La Bolaria).
