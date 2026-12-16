@@ -80,6 +80,7 @@ README.md                  perfil do GitHub (só site, LinkedIn e e-mail)
 PLANO.md                   este arquivo
 package.json               só o wrangler, para publicar
 wrangler.toml              configuração da Cloudflare
+worker/index.js            /api/status: testa os serviços do servidor
 public/                    tudo o que vai para camutze.com
   index.html               página inicial
   sobre.html               página sobre mim (abre em /sobre)
@@ -105,7 +106,7 @@ Um commit por etapa, mensagens curtas em português.
 8. **Favicon.**
 9. **Publicação:** Cloudflare ligada ao GitHub (Workers Builds): cada `git push` na `main` publica sozinho.
 
-O status dos serviços (tabela no README, tag online no site e GitHub Actions) chegou a ser feito e foi retirado: ficou artificial.
+A tag online/offline dos botões vem do Worker (`worker/index.js`), em `/api/status`: ele testa os serviços na hora, com o resultado guardado por 1 minuto. No GitHub não aparece status nenhum (a tabela no README e o GitHub Actions foram retirados).
 
 ## Publicação na Cloudflare
 
