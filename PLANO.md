@@ -188,7 +188,7 @@ O que ajuda:
 - [x] Decidir quais aparecem no site.
 - [ ] Colocar o Cloudflare Access no admin (precisa de chave com "Access: Apps and Policies → Edit").
 - [ ] Depois, avaliar Access em metube, crafty e pdf.
-- [x] Escolher a cor de destaque (verde erva-mate, `#4a6b3a`). Foto: ainda não.
+- [x] Escolher a cor de destaque (ciano, `#0e7490`). Foto: ainda não.
 - [x] Escrever o texto da apresentação.
 - [x] Montar `public/index.html` a partir da página desenvolvedor da La Bolaria.
 - [x] Favicon em SVG.
