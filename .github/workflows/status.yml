@@ -23,11 +23,11 @@ jobs:
 
       - name: Salvar se algo mudou
         run: |
-          if git diff --quiet README.md; then
+          if git diff --quiet README.md public/status.json; then
             echo "Nada mudou."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "status: atualizar tabela do servidor"
+          git commit -am "status: atualizar status do servidor"
           git push
