@@ -122,6 +122,34 @@ h2 {
 .copiar:hover { background: var(--chip); }
 .copiar:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
+/* Página Sobre */
+.voltar,
+.sobre-link {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.voltar:hover,
+.sobre-link:hover { text-decoration: underline; }
+.voltar { display: inline-block; margin-bottom: 1rem; }
+.sobre-link { display: inline-block; margin-top: 0.6rem; }
+
+.lista { margin: 0; }
+.lista dt {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.85rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.lista dt:first-child { margin-top: 0; }
+.lista dt span { flex: none; color: var(--muted); font-weight: 400; font-size: 0.8rem; }
+.lista dd { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.tags { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
 footer {
   color: var(--muted);
   font-size: 0.8rem;
