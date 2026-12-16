@@ -17,7 +17,7 @@ Ordem dos blocos:
 2. Uma ou duas frases em primeira pessoa. Exemplo: "Estudo Ciência da Computação na UFPR e trabalho com suporte de TI. Aqui ficam os serviços que rodam no meu servidor de casa."
 3. **Meus serviços** — um botão por subdomínio (ver tabela abaixo).
 4. **Contato** — GitHub, LinkedIn, e-mail (com o botão "Copiar e-mail" que já existe na La Bolaria).
-5. Link para o currículo em PDF (`/curriculo.pdf`), sem telefone.
+5. Página **Sobre** (`/sobre`), informal: origem (MST, Assentamento 08 de Abril, Jardim Alegre - PR), Valorant, Corinthians, carro antigo, moto, viagem. Sem currículo.
 
 O que muda em relação à página da La Bolaria:
 
@@ -192,7 +192,6 @@ O que ajuda:
 - [x] Escrever o texto da apresentação.
 - [x] Montar `public/index.html` a partir da página desenvolvedor da La Bolaria.
 - [x] Favicon em SVG.
-- [ ] Colocar o currículo em PDF (sem telefone).
 - [ ] Criar `wrangler.toml`, testar com `wrangler dev`, publicar.
 - [x] Testar no celular e no modo escuro (prints em tela de 420 px).
 - [ ] Revisar o perfil do GitHub (bio, pins, descrições).
