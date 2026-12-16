@@ -185,12 +185,14 @@ O que ajuda:
 
 - [x] Levantar os subdomínios na Cloudflare e preencher a tabela.
 - [x] Decidir quais aparecem no site.
-- [ ] Colocar o Cloudflare Access em admin, metube, crafty e pdf.
-- [ ] Escolher a cor de destaque e a foto.
-- [ ] Escrever o texto da apresentação.
-- [ ] Montar `public/index.html` a partir da página desenvolvedor da La Bolaria.
-- [ ] Gerar favicons e colocar o currículo em PDF (sem telefone).
+- [ ] Colocar o Cloudflare Access no admin (precisa de chave com "Access: Apps and Policies → Edit").
+- [ ] Depois, avaliar Access em metube, crafty e pdf.
+- [x] Escolher a cor de destaque (verde erva-mate, `#4a6b3a`). Foto: ainda não.
+- [x] Escrever o texto da apresentação.
+- [x] Montar `public/index.html` a partir da página desenvolvedor da La Bolaria.
+- [x] Favicon em SVG.
+- [ ] Colocar o currículo em PDF (sem telefone).
 - [ ] Criar `wrangler.toml`, testar com `wrangler dev`, publicar.
-- [ ] Testar no celular e no modo escuro.
+- [x] Testar no celular e no modo escuro (prints em tela de 420 px).
 - [ ] Revisar o perfil do GitHub (bio, pins, descrições).
-- [ ] Criar `servicos.json`, o script de status e a tarefa do GitHub Actions.
+- [x] Criar `servicos.json`, o script de status e a tarefa do GitHub Actions.
