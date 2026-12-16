@@ -1,0 +1,33 @@
+name: Status do servidor
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # de hora em hora, no minuto 17
+  workflow_dispatch:        # botão "Run workflow" para rodar na mão
+
+permissions:
+  contents: write
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Testar serviços
+        run: python3 status/verificar.py
+
+      - name: Salvar se algo mudou
+        run: |
+          if git diff --quiet README.md; then
+            echo "Nada mudou."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "status: atualizar tabela do servidor"
+          git push
