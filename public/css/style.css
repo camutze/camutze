@@ -113,6 +113,7 @@ h2 {
   font-weight: 600;
   cursor: pointer;
 }
+.copiar[hidden] { display: none; }
 .copiar:hover { background: var(--chip); }
 .copiar:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
