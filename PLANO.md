@@ -72,12 +72,11 @@ Observações:
 
 - O login fica *antes* do serviço; a senha de cada serviço continua valendo.
 - Apps de celular (Immich, Stremio etc.) não passam pela tela de login no navegador. Por isso fotos e Stremio ficam de fora no começo.
-- Se o status do homelab no GitHub testar um serviço protegido, ele vê o redirecionamento para o login (302), não o serviço. Para esses, contar 302 como "no ar".
 
 ## Estrutura de arquivos
 
 ```
-README.md                  perfil do GitHub (com a tabela de status)
+README.md                  perfil do GitHub (só site, LinkedIn e e-mail)
 PLANO.md                   este arquivo
 package.json               só o wrangler, para publicar
 wrangler.toml              configuração da Cloudflare
@@ -85,13 +84,9 @@ public/                    tudo o que vai para camutze.com
   index.html               página inicial
   sobre.html               página sobre mim (abre em /sobre)
   css/style.css            estilos
-  js/main.js               "Copiar e-mail"
+  js/main.js               botões "Copiar" (e-mail, nick)
+  img/apps/                logos dos apps do servidor
   img/favicon.svg
-status/
-  servicos.json            lista dos serviços testados
-  verificar.py             testa cada serviço e reescreve a tabela do README
-.github/workflows/
-  status.yml               roda o verificar.py de hora em hora
 ```
 
 Sem framework, sem build. Os botões ficam escritos direto no HTML: a página funciona mesmo sem JavaScript.
@@ -108,10 +103,9 @@ Um commit por etapa, mensagens curtas em português.
 6. **Modo escuro e movimento reduzido.**
 7. **Copiar e-mail:** `js/main.js`.
 8. **Favicon.**
-9. **Status do homelab:** `status/servicos.json` e `status/verificar.py`.
-10. **Tabela no README:** marcadores no perfil e primeira execução do script.
-11. **GitHub Actions:** `.github/workflows/status.yml`.
-12. **Publicação:** `npx wrangler login` na conta pessoal e `npx wrangler deploy` (feito por mim, à mão).
+9. **Publicação:** Cloudflare ligada ao GitHub (Workers Builds): cada `git push` na `main` publica sozinho.
+
+O status dos serviços (tabela no README, tag online no site e GitHub Actions) chegou a ser feito e foi retirado: ficou artificial.
 
 ## Publicação na Cloudflare
 
@@ -143,28 +137,13 @@ Alternativa igualmente boa: Cloudflare Pages ligado ao repositório, pasta de sa
 
 ## Perfil do GitHub (README.md)
 
-Regras para o README da raiz:
-
-- Três a cinco linhas sobre mim, em primeira pessoa, com coisas concretas (UFPR, suporte de TI, aulas, homelab).
-- Links: site, LinkedIn, e-mail.
-- Um projeto em destaque com uma frase (La Bolaria).
-- Sem parede de badges, sem cards de estatística, sem gif, sem "contador de visitas".
+O README da raiz tem só três linhas: site, LinkedIn e e-mail. Nada de badges, estatísticas, gif ou tabela.
 
 Também no GitHub:
 
 - Fixar (pin) os repositórios que valem a pena: `la-bolaria` e os que eu escolher da faculdade.
 - Dar a cada repositório fixado uma descrição de uma linha e um README que diga o que é e como rodar.
 - Preencher bio, local (Curitiba) e o site `camutze.com` no perfil.
-
-### Status do homelab no perfil
-
-Uma tarefa do GitHub Actions roda de hora em hora, testa cada subdomínio público e reescreve uma tabela no `README.md` entre os marcadores `<!-- status:inicio -->` e `<!-- status:fim -->`.
-
-- A lista de serviços fica num arquivo só (`servicos.json`), usado pelos botões do site e pela tabela.
-- Cada serviço tem `"publico": true/false`; painéis de administração ficam fora da tabela.
-- O script é curto (Python ou shell com `curl`), sem dependências.
-- O commit automático só acontece quando algum status muda, para não encher o histórico.
-- Depois: a mesma informação vira uma bolinha verde ou vermelha em cada botão do site.
 
 ## Para não parecer feito por IA
 
@@ -192,7 +171,6 @@ O que ajuda:
 - [x] Escrever o texto da apresentação.
 - [x] Montar `public/index.html` a partir da página desenvolvedor da La Bolaria.
 - [x] Favicon em SVG.
-- [ ] Criar `wrangler.toml`, testar com `wrangler dev`, publicar.
+- [x] Criar `wrangler.toml` e publicar (Cloudflare ligada ao GitHub).
 - [x] Testar no celular e no modo escuro (prints em tela de 420 px).
 - [ ] Revisar o perfil do GitHub (bio, pins, descrições).
-- [x] Criar `servicos.json`, o script de status e a tarefa do GitHub Actions.
