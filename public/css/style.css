@@ -158,20 +158,26 @@ h2 {
 .voltar { display: inline-block; margin-bottom: 1rem; }
 .sobre-link { display: inline-block; margin-top: 0.6rem; }
 
-.lista { margin: 0; }
-.lista dt {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 0.85rem;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-.lista dt:first-child { margin-top: 0; }
-.lista dt span { flex: none; color: var(--muted); font-weight: 400; font-size: 0.8rem; }
-.lista dd { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.sobre .lead + .lead { margin-top: 0.6rem; }
 
-.tags { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.nick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  border-radius: 9999px;
+  background: var(--chip);
+}
+.nick span { color: var(--muted); }
+.nick b { color: var(--ink); }
+.nick .copiar { margin: 0; flex: none; }
+
+.gostos { margin: 0; padding: 0; list-style: none; }
+.gostos li { padding: 0.55rem 0; border-top: 1px solid var(--line); color: var(--muted); }
+.gostos li:first-child { border-top: 0; padding-top: 0; }
+.gostos b { color: var(--ink); }
 
 footer {
   color: var(--muted);
