@@ -7,8 +7,6 @@
   --chip: #e6f1f3;
   --accent: #0e7490;   /* ciano */
   --accent-ink: #ffffff;
-  --ok: #15803d;
-  --ok-bg: #dcfce7;
 }
 
 * { box-sizing: border-box; }
@@ -107,26 +105,6 @@ h2 {
 .text span { overflow: hidden; font-size: 0.8rem; opacity: 0.75; text-overflow: ellipsis; white-space: nowrap; }
 .arrow { flex: none; font-weight: 700; }
 
-.tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  margin-left: 0.5rem;
-  padding: 0.05rem 0.5rem;
-  border-radius: 9999px;
-  font-size: 0.68rem;
-  font-weight: 600;
-  vertical-align: 0.1em;
-}
-.tag::before {
-  content: "";
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 9999px;
-  background: currentColor;
-}
-.tag.online { background: var(--ok-bg); color: var(--ok); }
-.tag.offline { background: var(--line); color: var(--muted); }
 
 .copiar {
   display: block;
@@ -199,8 +177,6 @@ footer {
     --chip: #1b2c30;
     --accent: #5fd0e3;
     --accent-ink: #0d1719;
-    --ok: #4ade80;
-    --ok-bg: #12301f;
   }
 }
 
