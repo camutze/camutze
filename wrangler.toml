@@ -1,0 +1,12 @@
+# Site pessoal: só arquivos estáticos da pasta public/.
+# Publicar na conta pessoal da Cloudflare (a que tem o camutze.com).
+name = "camutze"
+compatibility_date = "2026-12-15"
+
+routes = [
+  { pattern = "camutze.com", custom_domain = true },
+  { pattern = "www.camutze.com", custom_domain = true },
+]
+
+[assets]
+directory = "public"
