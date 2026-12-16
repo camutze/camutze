@@ -82,7 +82,8 @@ PLANO.md                   este arquivo
 package.json               só o wrangler, para publicar
 wrangler.toml              configuração da Cloudflare
 public/                    tudo o que vai para camutze.com
-  index.html               a página
+  index.html               página inicial
+  sobre.html               página sobre mim (abre em /sobre)
   css/style.css            estilos
   js/main.js               "Copiar e-mail"
   img/favicon.svg
