@@ -1,6 +1,10 @@
-"""Testa cada serviço de servicos.json e reescreve a tabela de status no README.
+"""Testa cada serviço de servicos.json e salva o resultado em dois lugares:
 
-Só mexe no README quando algum status muda, para o histórico não encher de commits.
+- README.md: a tabela do perfil do GitHub;
+- public/status.json: lido pelo site para mostrar a tag "online" em cada botão.
+
+Só mexe nos arquivos quando algum status muda, para o histórico não encher de commits
+(e o site não ser republicado à toa).
 Uso: python3 status/verificar.py
 """
 import json
@@ -11,6 +15,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 README = RAIZ / "README.md"
+STATUS_JSON = RAIZ / "public" / "status.json"
 INICIO = "<!-- status:inicio -->"
 FIM = "<!-- status:fim -->"
 
@@ -31,32 +36,44 @@ def esta_no_ar(url):
         return False
 
 
-def montar_linhas(servicos):
+def status_anterior():
+    try:
+        return json.loads(STATUS_JSON.read_text())["servicos"]
+    except (FileNotFoundError, KeyError, json.JSONDecodeError):
+        return None
+
+
+def salvar_readme(servicos, status, quando):
     linhas = ["| Serviço | Status |", "|---|---|"]
     for s in servicos:
-        status = "no ar" if esta_no_ar(s["url"]) else "fora do ar"
+        texto = "no ar" if status[s["url"]] else "fora do ar"
         endereco = s["url"].removeprefix("https://")
-        linhas.append(f"| [{s['nome']}]({s['url']}) `{endereco}` | {status} |")
-    return linhas
+        linhas.append(f"| [{s['nome']}]({s['url']}) `{endereco}` | {texto} |")
+
+    antes, resto = README.read_text().split(INICIO)
+    _, depois = resto.split(FIM)
+    bloco = "\n".join(linhas) + f"\n\nÚltima mudança: {quando} (horário de Brasília)"
+    README.write_text(f"{antes}{INICIO}\n{bloco}\n{FIM}{depois}")
+
+
+def salvar_json(status, quando):
+    dados = {"atualizado": quando, "servicos": status}
+    STATUS_JSON.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n")
 
 
 def main():
     servicos = json.loads((RAIZ / "status" / "servicos.json").read_text())
-    texto = README.read_text()
-    antes, resto = texto.split(INICIO)
-    atual, depois = resto.split(FIM)
+    status = {s["url"]: esta_no_ar(s["url"]) for s in servicos}
 
-    linhas = montar_linhas(servicos)
-    tabela_atual = [l for l in atual.strip().splitlines() if l.startswith("|")]
-    if tabela_atual == linhas:
+    if status == status_anterior():
         print("Nada mudou.")
         return
 
     brasilia = timezone(timedelta(hours=-3))
     quando = datetime.now(brasilia).strftime("%d/%m/%Y %H:%M")
-    bloco = "\n".join(linhas) + f"\n\nÚltima mudança: {quando} (horário de Brasília)"
-    README.write_text(f"{antes}{INICIO}\n{bloco}\n{FIM}{depois}")
-    print("README atualizado.")
+    salvar_readme(servicos, status, quando)
+    salvar_json(status, quando)
+    print("Status atualizado.")
 
 
 if __name__ == "__main__":

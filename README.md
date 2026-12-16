@@ -22,5 +22,5 @@ Testado de hora em hora por um [GitHub Action](.github/workflows/status.yml).
 | [Stremio](https://stremio.camutze.com) `stremio.camutze.com` | no ar |
 | [Crafty](https://crafty.camutze.com) `crafty.camutze.com` | fora do ar |
 
-Última mudança: 16/12/2026 00:15 (horário de Brasília)
+Última mudança: 16/12/2026 00:26 (horário de Brasília)
 <!-- status:fim -->
